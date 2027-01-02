@@ -22,3 +22,22 @@ CREATE TABLE budget (
     UNIQUE(mese, categoria_id),
     FOREIGN KEY (categoria_id) REFERENCES categorie(id)
 );
+INSERT INTO categorie (nome) VALUES ('Alimentari');
+INSERT INTO categorie (nome) VALUES ('Trasporti');
+
+INSERT INTO spese (data, importo, descrizione, categoria_id)
+VALUES ('2027-01-02', 50.00, 'Spesa', 1);
+
+INSERT INTO spese (data, importo, descrizione, categoria_id)
+VALUES ('2027-01-02', 15.00, 'Biglietto autobus', 2);
+
+INSERT INTO budget (mese, categoria_id, limite)
+VALUES ('2027-01', 1, 200.00);
+
+INSERT INTO budget (mese, categoria_id, limite)
+VALUES ('2027-01', 2, 100.00);
+
+SELECT c.nome, SUM(s.importo) AS totale
+FROM spese s
+JOIN categorie c ON s.categoria_id = c.id
+GROUP BY c.nome;
